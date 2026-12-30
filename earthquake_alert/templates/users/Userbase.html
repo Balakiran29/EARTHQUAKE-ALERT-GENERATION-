@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Earthquake Alert Prediction{% endblock %}</title>
+
+  <style>
+    /* ===== BODY BACKGROUND ===== */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+
+      background: url("{% static 'imgs/admin_img.png' %}") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+    }
+
+    /* DARK OVERLAY */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: -1;
+    }
+
+    /* ===== GLASS NAVBAR ===== */
+    header {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1200px;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 12px 25px;
+
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.3);
+
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+
+      position: relative;
+    }
+
+    /* SHINE EFFECT */
+    nav::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.4),
+        rgba(255,255,255,0.05)
+      );
+
+      border-radius: 15px;
+      z-index: -1;
+    }
+
+    /* LOGO */
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* MENU */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* LINKS */
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* BUTTON */
+    .btn {
+      background: rgba(0, 123, 255, 0.6);
+    }
+
+    .btn:hover {
+      background: rgba(0, 123, 255, 0.9);
+    }
+    main {
+      padding: 130px 30px 30px;
+      text-align: center;
+    }
+
+    main h1 {
+      font-size: 32px;
+    }
+
+    main p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+
+      border-radius: 10px;
+      width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav ul {
+        position: static;
+        transform: none;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <nav>
+
+      <!-- LOGO -->
+      <a href="{% url 'UserHome' %}"></a>
+
+      <!-- MENU -->
+      <ul>
+        <li><a href="{% url 'UserHome' %}">Home</a></li>
+        <li><a href="{% url 'dataset' %}">Dataset</a></li>
+        <li><a href="{% url 'training' %}">Training</a></li>
+        <li><a href="{% url 'prediction' %}">Predict</a></li>
+        <li><a href="{% url 'UserLogout' %}">Logout</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <!-- ===== CONTENT ===== -->
+  <main>
+    {% block content %}
+    <div>
+      <h1>Welcome to Earthquake Alert 🚀</h1>
+      <p>Analyze seismic data and predict earthquake alerts using intelligent system.</p>
+    </div>
+    {% endblock %}
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2026 <span>Earthquake Alert</span>. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Login | Earthquake Alert Prediction {% endblock %}
+{% block admin_login %}active{% endblock %}
+
+{% block content %}
+
+<style>
+section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.glass-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+.glass-box h2 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.glass-box p {
+  text-align: center;
+  color: #ddd;
+  margin-bottom: 25px;
+}
+.glass-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+
+  border: none;
+  outline: none;
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.glass-box input::placeholder {
+  color: #eee;
+}
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+}
+.glass-box button {
+  width: 48%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.glass-box button[type="submit"] {
+  background: rgba(0, 123, 255, 0.7);
+  color: #fff;
+}
+.glass-box button[type="reset"] {
+  background: rgba(220, 53, 69, 0.7);
+  color: #fff;
+}
+.glass-box button:hover {
+  opacity: 0.9;
+}
+.message-box {
+  color: #ffdddd;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.small-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #ccc;
+}
+</style>
+
+<section>
+  <div class="glass-box">
+
+    <h2>Admin Login</h2>
+    <p>earthquake_alert</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message-box">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form action="{% url 'AdminLoginCheck' %}" method="POST" autocomplete="off">
+      {% csrf_token %}
+
+      <input type="text" name="loginid" placeholder="Enter Admin ID" required>
+
+      <input type="password" name="pswd" placeholder="Enter Password" required>
+
+      <div class="btn-group">
+        <button type="submit">Login</button>
+        <button type="reset">Reset</button>
+      </div>
+
+      <p class="small-text">
+        Only authorized personnel can access this portal.
+      </p>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

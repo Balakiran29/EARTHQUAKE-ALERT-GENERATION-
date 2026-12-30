@@ -1,0 +1,242 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+
+{% block title %}Earthquake Alert Prediction{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BACKGROUND ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: url("{% static 'imgs/Bg_img.png' %}") no-repeat center center fixed;
+  background-size: cover;
+  color: #111;
+}
+
+/* DARK OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0,0,0,0.4),
+    rgba(0,0,0,0.6)
+  );
+  z-index: -1;
+}
+
+/* ===== NAVBAR ===== */
+header nav {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 1200px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 28px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(30px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* LOGO */
+header nav a:first-child {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* MENU */
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+/* LINKS */
+header nav ul li a {
+  text-decoration: none;
+  color: #eee;
+  font-size: 15px;
+  padding: 8px 15px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+header nav ul li a:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.05);
+}
+
+/* ===== MAIN ===== */
+.main-container {
+  padding: 130px 20px 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 25px;
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* HEADINGS */
+.glass-card h2 {
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.glass-card h3 {
+  color: #ddd;
+  line-height: 1.6;
+}
+
+/* ===== TABLE ===== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.table th {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+.table th, .table td {
+  padding: 14px;
+  text-align: center;
+}
+
+.table tr {
+  color: #eee;
+}
+
+.table tr:nth-child(even) {
+  background: rgba(255,255,255,0.05);
+}
+
+/* ===== INPUT LIST ===== */
+.input-list {
+  font-size: 16px;
+  line-height: 2;
+  color: #eee;
+}
+
+.input-list span {
+  color: #00ffd5;
+  font-weight: bold;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+  header nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  header nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .glass-card {
+    padding: 20px;
+  }
+
+  .table th, .table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+
+</style>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-container">
+
+  <!-- AIM -->
+  <div class="glass-card">
+    <h2>🎯 Project Aim</h2>
+    <h3>
+      To develop a machine learning-based system that predicts whether an earthquake requires an Alert or Not.
+    </h3>
+  </div>
+
+  <!-- TABLE -->
+  <div class="glass-card">
+    <h2>📊 Existing vs Proposed System</h2>
+
+    <table class="table">
+      <tr>
+        <th>Feature</th>
+        <th>Existing ❌</th>
+        <th>Proposed ✅</th>
+      </tr>
+
+      <tr><td>Method</td><td>Traditional</td><td>Machine Learning</td></tr>
+      <tr><td>Prediction</td><td>After</td><td>Before</td></tr>
+      <tr><td>Accuracy</td><td>Low</td><td>High</td></tr>
+      <tr><td>Speed</td><td>Slow</td><td>Fast</td></tr>
+      <tr><td>Data</td><td>Simple</td><td>Complex</td></tr>
+      <tr><td>Alerts</td><td>Fixed</td><td>Smart</td></tr>
+      <tr><td>Reliability</td><td>Less</td><td>More</td></tr>
+    </table>
+  </div>
+
+  <!-- INPUT -->
+  <div class="glass-card">
+    <h2>📥 Input Values (Features)</h2>
+
+    <div class="input-list">
+      👉 <span>Magnitude</span> → Strength of earthquake <br>
+      👉 <span>Depth</span> → How deep earthquake occurred <br>
+      👉 <span>MMI</span> → Damage intensity <br>
+      👉 <span>CDI</span> → Impact on people <br>
+      👉 <span>Seismic Significance (sig)</span> → Overall importance
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}User Login | Earthquake Alert{% endblock %}
+{% block user_login %}active{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+  <div class="glass-box">
+
+    <h2 class="text-gradient">User Login</h2>
+    <p>Access your dashboard and claim detection reports</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message-box">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form action="{% url 'UserLoginCheck' %}" method="POST" autocomplete="off">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <input type="text" name="loginid" placeholder="Enter Login ID" required>
+      </div>
+
+      <div class="form-group">
+        <input type="password" name="pswd" placeholder="Enter Password" required>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-glass">Login</button>
+        <button type="reset" class="btn-glass danger">Reset</button>
+      </div>
+
+      <p class="small-text">
+        Don’t have an account? 
+        <a href="/UserRegisterActions/">Sign Up</a>
+      </p>
+    </form>
+
+  </div>
+</section>
+
+<style>
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.glass-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+.text-gradient {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.glass-box p {
+  text-align: center;
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.form-group input::placeholder {
+  color: #eee;
+}
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-glass {
+  width: 48%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: rgba(0, 123, 255, 0.6);
+  color: #fff;
+}
+
+.btn-glass.danger {
+  background: rgba(220, 53, 69, 0.6);
+}
+
+.btn-glass:hover {
+  opacity: 0.9;
+}
+.message-box {
+  text-align: center;
+  color: #ffdddd;
+  margin-bottom: 10px;
+}
+.small-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #ccc;
+}
+.small-text a {
+  color: #00c6ff;
+  text-decoration: none;
+}
+.small-text a:hover {
+  text-decoration: underline;
+}
+</style>
+{% endblock %}

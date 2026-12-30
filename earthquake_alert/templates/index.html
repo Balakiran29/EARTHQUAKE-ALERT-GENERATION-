@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+Earthquake Alert
+{% block title %}
+
+{% endblock %}
+
+{% block content %}
+<!-- Full Page Container -->
+<div class="background">
+    <section>
+        <div class="glass-card">
+            <h1>Earthquake Alert Prediction Using Machine 
+                Learning Models for Resilient Infrastructure</h1>
+            <p>
+                 To develop a smart system that can predict earthquake alerts early using machine learning techniques, so that people can take safety measures and reduce damage and loss of life.
+            </p>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Full page background */
+
+.background {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    backdrop-filter: blur(0px);
+}
+
+.glass-card {
+   background: rgba(102, 126, 234, 0.18);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 50px 40px;
+    max-width: 700px;
+    text-align: center;
+    color: black;
+}
+
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Glass Card Typography */
+.glass-card h1 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.glass-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .glass-card {
+        padding: 30px 20px;
+    }
+
+    .glass-card h1 {
+        font-size: 1.8rem;
+    }
+
+    .glass-card p {
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}

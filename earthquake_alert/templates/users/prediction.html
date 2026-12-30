@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Earthquake Alert Prediction</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("{% static 'imgs/Bg_img.png' %}") no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      color: white;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: -1;
+    }
+    header {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1200px;
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 25px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    nav ul li a {
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    nav ul li a:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+    .main-content {
+      padding: 130px 20px 30px;
+    }
+    .box {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #00e0ff;
+      border: none;
+      border-radius: 5px;
+    }
+    .result {
+      background: rgba(0, 255, 0, 0.2);
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    .error {
+      background: rgba(255, 0, 0, 0.2);
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="{% url 'UserHome' %}">Earthquake AI</a>
+    <ul>
+      <li><a href="{% url 'UserHome' %}">Home</a></li>
+      <li><a href="{% url 'dataset' %}">Dataset</a></li>
+      <li><a href="{% url 'training' %}">Training</a></li>
+      <li><a href="{% url 'prediction' %}">Predict</a></li>
+      <li><a href="{% url 'UserLogout' %}">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="main-content">
+
+<div class="box">
+
+<h2>Earthquake Alert Prediction System</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Magnitude</label>
+    <input type="text" name="magnitude" required>
+
+    <label>Depth</label>
+    <input type="text" name="depth" required>
+
+    <label>CDI</label>
+    <input type="text" name="cdi" required>
+
+    <label>MMI</label>
+    <input type="text" name="mmi" required>
+
+    <label>Significance</label>
+    <input type="text" name="sig" required>
+
+    <button type="submit">Predict Alert</button>
+
+</form>
+
+{% if result %}
+<div class="result">
+<h3>Predicted Alert Level: {{ result }}</h3>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="error">
+<h3>{{ error }}</h3>
+</div>
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

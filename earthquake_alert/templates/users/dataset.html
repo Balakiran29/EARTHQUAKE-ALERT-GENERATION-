@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Earthquake Dataset</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: url("{% static 'imgs/Bg_img.png' %}") no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  color: white;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: -1;
+}
+header {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+  z-index: 1000;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+nav ul li a {
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+nav ul li a:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+.main-content {
+  padding: 130px 20px 30px;
+}
+.box {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 90%;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+table{
+border-collapse: collapse;
+width: 100%;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+th{
+background-color: #00e0ff;
+color: black;
+}
+
+tr:nth-child(even){
+background: rgba(255,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="{% url 'UserHome' %}">Earthquake AI</a>
+    <ul>
+      <li><a href="{% url 'UserHome' %}">Home</a></li>
+      <li><a href="{% url 'dataset' %}">Dataset</a></li>
+      <li><a href="{% url 'training' %}">Training</a></li>
+      <li><a href="{% url 'prediction' %}">Predict</a></li>
+      <li><a href="{% url 'UserLogout' %}">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="main-content">
+
+<div class="box">
+
+<h2>Earthquake Alert Dataset</h2>
+
+<table>
+
+<tr>
+{% for col in columns %}
+<th>{{ col }}</th>
+{% endfor %}
+</tr>
+
+{% for row in dataset %}
+
+<tr>
+
+{% for value in row %}
+<td>{{ value }}</td>
+{% endfor %}
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

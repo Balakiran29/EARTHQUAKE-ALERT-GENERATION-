@@ -1,0 +1,201 @@
+{% extends 'admins/adminbase.html' %}
+{% block title %}User List{% endblock %}
+{% block users_active %}active{% endblock %}
+
+{% block content %}
+<style>
+ 
+  :root {
+    --primary-dark: #0a1f44;
+    --primary-deep: #001b33;
+    --accent: #00bcd4;
+    --accent-light: #007bff;
+    --danger: #ff4d4d;
+    --success: #00e676;
+    --text-light: #cde3ff;
+    --text-white: #ffffff;
+  }
+
+  .user-container {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation: fadeIn 0.7s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .page-header h1 {
+    font-weight: 700;
+    color: var(--text-white);
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  .page-header p {
+    color: var(--text-light);
+    font-size: 1rem;
+    opacity: 0.85;
+  }
+  .table-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  }
+  .table-header {
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    color: black;
+    padding: 14px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-light);
+  }
+  thead {
+    background: rgba(0, 188, 212, 0.15);
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  th, td {
+    text-align: center;
+    padding: 14px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  tbody tr:hover {
+    background: rgba(0, 188, 212, 0.12);
+    transform: scale(1.01);
+    transition: 0.25s ease;
+  }
+  .badge {
+    font-weight: 600;
+    border-radius: 25px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .bg-warning {
+    background: rgba(0, 230, 118, 0.2);
+    color: white
+  }
+  .bg-success {
+    background: rgba(0, 230, 118, 0.2);
+    color: var(--success);
+  }
+  .btn {
+    border: none;
+    border-radius: 30px;
+    padding: 6px 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    font-size: 0.9rem;
+  }
+  .btn-success {
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    color: black;
+  }
+  .btn-success:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .btn-danger {
+    background: linear-gradient(90deg, #ff4d4d, #ff1a1a);
+    color: #fff;
+  }
+  .btn-danger:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .no-users {
+    color: #ff6b6b;
+    font-weight: 600;
+    text-align: center;
+    padding: 20px;
+  }
+  @media (max-width: 768px) {
+    th, td {
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+
+    .page-header h1 {
+      font-size: 1.6rem;
+    }
+  }
+</style>
+
+<div class="user-container">
+  <div class="page-header">
+    <h1><i class="fa fa-users me-2 text-info"></i>User Management</h1>
+    <p>Manage, activate, or remove registered users securely.</p>
+  </div>
+  <div class="table-card">
+    <div class="table-header">Registered User Details</div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Login ID</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>Locality</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in data %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ user.Username }}</td>
+            <td>{{ user.loginid }}</td>
+            <td>{{ user.mobile }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.locality }}</td>
+            <td>
+              {% if user.status == 'waiting' %}
+              <span class="badge bg-warning">Waiting</span>
+              {% else %}
+              <span class="badge bg-success">Activated</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if user.status == 'waiting' %}
+              <a href="/AdminActivaUsers/?uid={{ user.id }}" class="btn btn-success btn-sm">Activate</a>
+              {% else %}
+              <span class="text-success fw-bold">✔ Activated</span>
+              {% endif %}
+              <a href="/DeleteUsers/?uid={{ user.id }}"
+                 onclick="return confirm('Are you sure you want to delete this user?');"
+                 class="btn btn-danger btn-sm ms-2">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" class="no-users">No Users Found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
